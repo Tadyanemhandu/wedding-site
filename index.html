@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Wedding Invitation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sage: '#A8B5A2',
+            beige: '#F5F5DC'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @keyframes fadeSlideIn {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    .animate-fade-slide-in {
+      animation: fadeSlideIn 1s ease-out forwards;
+    }
+    .animate-pulse-text {
+      animation: pulse 2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="font-sans bg-beige-100">
+  <!-- Love Story Section -->
+  <section id="love-story" class="min-h-screen flex flex-col items-center justify-center bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1519741497674-611481863552')">
+    <div class="bg-white bg-opacity-80 p-8 rounded-lg max-w-4xl text-center">
+      <h1 class="text-4xl font-bold text-gray-800 mb-6">Our Love Story</h1>
+      <div class="flex flex-col md:flex-row items-center gap-6 mb-6">
+        <img src="images/dating1.jpg" alt="Dating moment 1" class="w-48 h-48 object-cover rounded-lg shadow-sm">
+        <div class="max-w-md text-left">
+          <p class="text-gray-600 mb-4 shadow-sm p-4 rounded-lg max-h-48 overflow-auto">
+            In 2021, amidst the vibrant energy of university life, our paths crossed in a praise and worship group, where music and faith brought us together. What began as a friendship blossomed through shared harmonies and heartfelt conversations, nurturing each other’s spiritual and creative growth.           </p>
+        </div>
+      </div>
+      <div class="flex flex-col md:flex-row-reverse items-center gap-6 mb-6">
+        <img src="images/dating2.jpg" alt="Dating moment 2" class="w-48 h-48 object-cover rounded-lg shadow-sm">
+        <div class="max-w-md text-left">
+          <p class="text-gray-600 mb-4 shadow-sm p-4 rounded-lg max-h-48 overflow-auto">
+           Life’s twists sometimes pulled us apart, as challenges tested our bond, but our connection endured. By 2024, fate drew us close again, and the friendship that had always warmed our hearts ignited into love. Today, we stand ready to write the next verse of our story, together forever.
+          </p>
+        </div>
+      </div>
+      <p class="text-gray-800 font-semibold mt-6">
+        We are inviting you to witness the day we finally say "I Do"!
+      </p>
+      <button onclick="showInvite()" class="mt-6 px-6 py-3 bg-sage text-white rounded-lg hover:bg-sage/80 transition">
+        Open Invite
+      </button>
+    </div>
+  </section>
+
+  <!-- Invite Details Section -->
+  <section id="invite-details" class="hidden min-h-screen flex flex-col items-center justify-center bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8')">
+    <div class="bg-white bg-opacity-80 p-8 rounded-lg max-w-2xl text-center">
+      <h2 class="text-3xl font-bold text-gray-800 mb-4">Wedding Invitation</h2>
+      <div class="text-gray-600 space-y-2">
+        <p><strong>Date:</strong> Saturday, October 4, 2026</p>
+        <p><strong>Time:</strong> 14:00 PM</p>
+        <p><strong>Venue:</strong> <a href="https://maps.google.com/?q=12+Marley+Way,Sentosa,Harare" target="_blank" class="text-sage hover:underline">12 Marley Way, Sentosa, Harare</a></p>
+        <p><strong>Dress Code:</strong> Semi-Formal / Cocktail</p>
+           <p><strong>Colors:</strong> Sage green and Beige</p>
+        <p><strong>Additional Info:</strong> Should you wish to honor us with a token of kindness, a small monetary envelope for our future together will be a blessing</p>
+        <p><strong>Directions:</strong> Please click on the venue link, it will give you a google maps location which you can follow to the venue.</p>
+        <p><strong>RSVP By:</strong> September 15, 2026</p>
+      </div>
+      <button onclick="showRSVP()" class="mt-6 px-6 py-3 bg-sage text-white rounded-lg hover:bg-sage/80 transition">
+        Confirm Attendance
+      </button>
+    </div>
+  </section>
+
+  <!-- RSVP Form Section -->
+  <section id="rsvp-form" class="hidden min-h-screen flex flex-col items-center justify-center bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1519741497674-611481863552')">
+    <div class="bg-white bg-opacity-80 p-8 rounded-lg max-w-md text-center">
+      <h2 class="text-3xl font-bold text-gray-800 mb-4">RSVP</h2>
+      <div class="space-y-4">
+        <input type="text" id="name" placeholder="Your Name" class="w-full p-2 border rounded-lg">
+        <input type="email" id="email" placeholder="Your Email" class="w-full p-2 border rounded-lg">
+        <input type="number" id="guests" placeholder="Number of Guests" min="1" class="w-full p-2 border rounded-lg">
+        <button onclick="submitRSVP()" class="w-full px-6 py-3 bg-sage text-white rounded-lg hover:bg-sage/80 transition">
+          Submit RSVP
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Confirmation Section -->
+  <section id="confirmation" class="hidden min-h-screen flex flex-col items-center justify-center bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8')">
+    <div class="bg-white bg-opacity-80 p-8 rounded-lg max-w-2xl text-center">
+      <h2 class="text-3xl font-bold text-gray-800 mb-4 animate-fade-slide-in animate-pulse-text">Thank You, <span id="guest-name"></span>!</h2>
+      <p class="text-gray-600 mb-4 animate-fade-slide-in">
+        We are thrilled and will be glad to see you on the day!
+      </p>
+      <img src="images/couple.jpg" alt="Couple" class="w-64 h-64 object-cover rounded-lg mx-auto animate-fade-slide-in">
+    </div>
+  </section>
+
+  <script>
+    function showInvite() {
+      document.getElementById('love-story').classList.add('hidden');
+      document.getElementById('invite-details').classList.remove('hidden');
+    }
+
+    function showRSVP() {
+      document.getElementById('invite-details').classList.add('hidden');
+      document.getElementById('rsvp-form').classList.remove('hidden');
+    }
+
+    async function submitRSVP() {
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const guests = document.getElementById('guests').value;
+      if (name && email && guests) {
+        try {
+          const response = await fetch('/rsvp', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, email, guests })
+          });
+          if (response.ok) {
+            document.getElementById('guest-name').textContent = name;
+            document.getElementById('rsvp-form').classList.add('hidden');
+            document.getElementById('confirmation').classList.remove('hidden');
+          } else {
+            alert('Error submitting RSVP. Please try again.');
+          }
+        } catch (error) {
+          alert('Network error. Please check your connection and try again.');
+        }
+      } else {
+        alert('Please fill in all fields.');
+      }
+    }
+  </script>
+</body>
+</html>
